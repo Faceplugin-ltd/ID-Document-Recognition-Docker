@@ -1,4 +1,4 @@
-"""DocumentReader Python kit — ctypes bindings to libDocSDK.so (lib/cpu/).
+"""DocumentReader Python kit — ctypes bindings to libDocumentReaderSDK.so (lib/cpu/).
 
 Role: thin native API for integrators. Used by app.py (Flask). Prefer ``python3 demo`` → HTTP → app.py
 for UI demos rather than calling this module from Gradio directly.
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LIB = ROOT / "lib" / "cpu"
-SO = LIB / "libDocSDK.so"
+SO = LIB / "libDocumentReaderSDK.so"
 
 os.chdir(ROOT)
 os.environ["LD_LIBRARY_PATH"] = str(LIB) + (
@@ -154,7 +154,7 @@ def init_sdk() -> int:
 def start_new_session(options: dict | None = None) -> str:
     """Start a document session."""
     if _start_new_session is None:
-        return '{"msg":"DocSDK_startNewSession not in this libDocSDK.so"}'
+        return '{"msg":"DocSDK_startNewSession not in this libDocumentReaderSDK.so"}'
     opts = options or {"scenario": "FullProcess", "series": False}
     options_b = _b(json.dumps(opts, separators=(",", ":")))
     out = _out(options_b)
@@ -164,7 +164,7 @@ def start_new_session(options: dict | None = None) -> str:
 def start_new_page(options: dict | None = None) -> str:
     """Start an additional page in the current session."""
     if _start_new_page is None:
-        return '{"msg":"DocSDK_startNewPage not in this libDocSDK.so"}'
+        return '{"msg":"DocSDK_startNewPage not in this libDocumentReaderSDK.so"}'
     opts = options or {}
     options_b = _b(json.dumps(opts, separators=(",", ":")))
     out = _out(options_b)
@@ -174,7 +174,7 @@ def start_new_page(options: dict | None = None) -> str:
 def unload() -> str:
     """Unload the SDK."""
     if _unload is None:
-        return '{"msg":"DocSDK_unload not in this libDocSDK.so"}'
+        return '{"msg":"DocSDK_unload not in this libDocumentReaderSDK.so"}'
     out = _out()
     _unload(out)
     return out.value.decode("utf-8", errors="replace")

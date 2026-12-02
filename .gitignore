@@ -4,7 +4,7 @@ __pycache__/
 *.pyo
 .DS_Store
 
-# Runtime (Google Drive → lib/cpu or lib/gpu). Empty dirs on GitHub.
+# Runtime (Releases → lib/cpu or lib/gpu). Empty dirs on GitHub.
 lib/cpu/*
 !lib/cpu/.gitkeep
 lib/gpu/*
@@ -34,3 +34,15 @@ lib_drive.yaml
 *.iml
 
 raw*.json
+
+# Extra caches
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Machine-bound local key — not for public clone
+license.txt

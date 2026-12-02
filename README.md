@@ -10,7 +10,7 @@
 
 #### 🐳 Docker Hub - [Here](https://hub.docker.com/r/faceplugin/document-reader)
 
-# FacePlugin ID Document Recognition SDK — Linux / Docker (Fully On-Premise)
+# FacePlugin ID Document Recognition + Liveness Detection — Linux (Fully On-Premise)
 
 ## Quick start
 
@@ -18,7 +18,7 @@
 - **Or local:** download CPU runtime into `lib/cpu/` — [Option B](#option-b--local-linux-runsh), then `./run.sh` — API on **8082**
 - **Confirm it is running:** `curl -s http://127.0.0.1:8082/api/health` (no license needed yet)
 - [Contact us](#contact) with your machine code to obtain a license key, then activate with `POST /api/activate` — [Activate your license](#activate-your-license)
-- **Try it:** Postman, curl, or local Gradio demo on **9002** (`python3 demo`)
+- **Try it:** Postman, curl, or local Gradio demo on **9082** (`python3 demo`)
 
 Docs: [doc.faceplugin.com](https://doc.faceplugin.com)\
 Try online: [Hugging Face Space](https://huggingface.co/spaces/FacePlugin-Ltd/ID-Document-Recognition-SDK)
@@ -46,19 +46,27 @@ The SDK runs as a REST API server on Linux (x86_64), or through Docker on Linux,
 
 ### Product List
 
-| Platform                  | Repository                                                                                                             |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Android                   | [ID-Document-Recognition-Android](https://github.com/Faceplugin-ltd/ID-Document-Recognition-Android)                   |
-| iOS                       | [ID-Document-Recognition-iOS](https://github.com/Faceplugin-ltd/ID-Document-Recognition-iOS)                           |
-| Windows                   | [ID-Document-Recognition-Windows](https://github.com/Faceplugin-ltd/ID-Document-Recognition-Windows)                   |
-| **Linux / Docker**        | **[ID-Document-Recognition-Docker](https://github.com/Faceplugin-ltd/ID-Document-Recognition-Docker)** (**this repo**) |
-| React Native              | [ID-Document-Recognition-React-Native](https://github.com/Faceplugin-ltd/ID-Document-Recognition-React-Native)         |
-| Flutter                   | [ID-Document-Recognition-Flutter](https://github.com/Faceplugin-ltd/ID-Document-Recognition-Flutter)                   |
-| Ionic Capacitor           | [ID-Document-Recognition-Ionic-Capacitor](https://github.com/Faceplugin-ltd/ID-Document-Recognition-Ionic-Capacitor)   |
-| Ionic Cordova             | [ID-Document-Recognition-Ionic-Cordova](https://github.com/Faceplugin-ltd/ID-Document-Recognition-Ionic-Cordova)       |
-| Linux / Docker (Liveness) | [ID-Document-Liveness-Detection-Docker](https://github.com/Faceplugin-ltd/ID-Document-Liveness-Detection-Docker)       |
+| Platform | Repository |
+| -------- | ---------- |
+| Android | [ID-Document-Recognition-LivenessDetection-Android](https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-Android) |
+| iOS | [ID-Document-Recognition-LivenessDetection-iOS](https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-iOS) |
+| Flutter | [ID-Document-Recognition-LivenessDetection-Flutter](https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-Flutter) |
+| React Native | [ID-Document-Recognition-LivenessDetection-ReactNative](https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-ReactNative) |
+| Ionic Capacitor | [ID-Document-Recognition-LivenessDetection-Ionic](https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-Ionic) |
+| Ionic Cordova | [ID-Document-Recognition-LivenessDetection-Cordova](https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-Cordova) |
+| .NET MAUI | [ID-Document-Recognition-LivenessDetection-Maui](https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-Maui) |
+| **Linux** | **[ID-Document-Recognition-LivenessDetection-Linux](https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-Linux)** **(this repo)** |
+| Windows | [ID-Document-Recognition-LivenessDetection-Windows](https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-Windows) |
 
----
+### Related products
+
+- **Document Recognition only** — [ID-Document-Recognition-Linux](https://github.com/Faceplugin-ltd/ID-Document-Recognition-Linux) — OCR / MRZ / barcode
+- **Document Liveness only** — [ID-Document-LivenessDetection-Linux](https://github.com/Faceplugin-ltd/ID-Document-LivenessDetection-Linux) — Authenticity checks
+- **Face Liveness Detection** — [Face-LivenessDetection-Linux](https://github.com/Faceplugin-ltd/Face-LivenessDetection-Linux) — Face PAD
+- **Face Recognition** — [Face-Recognition-Linux](https://github.com/Faceplugin-ltd/Face-Recognition-Linux) — Face match + PAD
+
+Product hubs: [Face Recognition](https://github.com/Faceplugin-ltd/Face-Recognition-SDK) · [Face Liveness Detection](https://github.com/Faceplugin-ltd/Face-LivenessDetection-SDK) · [ID Document Recognition](https://github.com/Faceplugin-ltd/ID-Document-Recognition-SDK) · [ID Document Liveness](https://github.com/Faceplugin-ltd/ID-Document-LivenessDetection-SDK)
+
 
 ## Start the API
 
@@ -83,7 +91,7 @@ sudo docker logs -f faceplugin-document-reader
 # Look for the machine code line in the logs
 ```
 
-`--shm-size=2gb` is required (`dcr.fpk` extracts to `/dev/shm`). Keep `--privileged` and the `/etc/machine-id` volume as shown.
+`--shm-size=2gb` is required (`dcf.fpk` extracts to `/dev/shm`). Keep `--privileged` and the `/etc/machine-id` volume as shown.
 
 On Docker Desktop (macOS/Windows) omit the `/etc/machine-id` volume.
 
@@ -100,15 +108,15 @@ This option runs the server directly on your machine. It requires glibc **2.38 o
 #### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Faceplugin-ltd/ID-Document-Recognition-Docker.git
-cd ID-Document-Recognition-Docker
+git clone https://github.com/Faceplugin-ltd/ID-Document-Recognition-LivenessDetection-Linux.git
+cd ID-Document-Recognition-LivenessDetection-Linux
 ```
 
 #### 2. Download the runtime
 
 The `lib/cpu/` folder is empty on GitHub because the native libraries and model files are too large to host there.
 
-1. Open the [DocumentReader Linux runtime folder on Google Drive](https://drive.google.com/drive/folders/16DFGKtyGbyL-0gfVOmNVaQ9vgXCYDr2M).
+1. Open the [DocumentReader Linux runtime folder on Google Drive](https://drive.google.com/drive/folders/1z_qboeWWD8OoNaxPm379lruy937-2h-Y?usp=sharing).
 2. Download every file in the folder.
 3. Place the files **directly** in `lib/cpu/`, not in a subfolder.
 
@@ -118,13 +126,13 @@ Your project should look like this:
 ID-Document-Recognition-Docker/
 └── lib/
     └── cpu/
-        ├── libDocSDK.so
-        ├── libDocumentEngine.so
-        ├── dcr.fpk
+        ├── libDocumentReaderSDK.so
+        ├── libdcf-eng.so
+        ├── dcf.fpk
         └── ... (remaining files from Google Drive)
 ```
 
-> ⚠️ If Google Drive gives you a zip, extract it and move the files up so you don't end up with `lib/cpu/SomeFolder/libDocSDK.so`.
+> ⚠️ If Google Drive gives you a zip, extract it and move the files up so you don't end up with `lib/cpu/SomeFolder/libDocumentReaderSDK.so`.
 
 #### 3. Install dependencies and run
 
@@ -169,7 +177,7 @@ After activation, `GET /api/licenseStatus` reports what the key unlocks. The Gra
 
 Typical labels:
 
-- **Recognition + Liveness** — full identity verification (Result + Liveness tabs)
+- **Recognition + Liveness** — full identity verification (Fields + Liveness tabs)
 - **Recognition** — OCR, MRZ, and barcode only; Security stays empty / not checked
 - **Liveness** — authenticity / document liveness only; OCR/MRZ/barcode stays empty / not checked
 - **Not licensed** — machine code only until you activate
@@ -180,7 +188,50 @@ Check status anytime:
 curl -s http://127.0.0.1:8082/api/licenseStatus
 ```
 
-Request authenticity in `documentProcess` with `"Authenticity": "normal"`. `"none"` turns Liveness off. The demo and Postman default to `"normal"`.
+Authenticity is **not** requested with a flag any more. `documentProcess` always runs the full pipeline — identity fields plus authenticity — and the license decides whether the `security` block comes back. Set `verifyStrict` if you want the stricter authenticity status. See [Scan options](#scan-options).
+
+---
+
+## Scan options
+
+The public option surface is a **keep-list**. Send them under `options` (nested) or at the request root:
+
+```json
+{ "images": [ { "image": "<BASE64>", "page_idx": 0 } ], "options": {} }
+```
+
+**Empty `{}` — or no `options` at all — is the recommended full scan**: full KYC identity + authenticity, all visual fields, all languages, and image QA on `sharp` + `glare` + `cover`.
+
+| Key               | Full name                  | What it does                                                                     | Default      |
+| ----------------- | -------------------------- | -------------------------------------------------------------------------------- | ------------ |
+| `lang`            | Languages to read          | Visual-zone OCR language filter, e.g. `["en","de-de"]`. Omit or `[]` = no filter. | all          |
+| `checks`          | Image quality checks       | Any of `sharp`, `glare`, `cover`. `[]` sends no QA block (see note).                       | all three on |
+| `checksStrict`    | Affect overall status      | A failed QA check fails the optical / overall status.                            | `false`      |
+| `verifyStrict`    | Stricter security status   | Stricter authenticity overall status.                                            | `false`      |
+| `photo.cropped`   | Already cropped            | The image is already edge-cropped, so skip document locating.                    | `false`      |
+| `fine.mergeNames` | Merge names across sources | Prefer the longest name spelling when MRZ, barcode and OCR disagree.             | `true`       |
+| `fine.qa.minDpi`  | Minimum DPI                | Image QA resolution floor.                                                       | `150`        |
+| `fine.qa.maxTilt` | Maximum tilt angle         | Perspective angle threshold, in degrees.                                         | `10`         |
+| `fine.qa.margin`  | Edge indent %              | Minimum gap between the document and the image edge, in percent.                 | `0`          |
+
+**On `checks`:** the list picks which of the three gates the SDK asks the engine for; `bounds`, `perspective` and `resolution` always come back, driven by the `fine.qa` thresholds. An empty list sends **no** image-QA block at all, so the engine falls back to its own built-in quality checks — it is not an off switch for `imageQuality` in the result.
+
+Example — English-only OCR, stricter status, pre-cropped image:
+
+```json
+{
+  "lang": ["en"],
+  "checks": ["sharp", "glare", "cover"],
+  "checksStrict": true,
+  "verifyStrict": true,
+  "photo": { "cropped": true },
+  "fine": { "mergeNames": true, "qa": { "minDpi": 150, "maxTilt": 10, "margin": 0 } }
+}
+```
+
+Keys outside this list are **ignored**, so an old caller that sends `use`, `want`, `verify`, `reply`, `dates`, `ageMin` or a `response` flag block still scans — those keys simply do nothing. Legacy `isCropped` / `alreadyCropped` still map to `photo.cropped`. Full reference: SDK `docs/DOCUMENT_SDK_API_MANUAL.md` and [CAPABILITIES.md](CAPABILITIES.md).
+
+---
 
 ## Try it
 
@@ -210,13 +261,13 @@ Or:
 
 ```bash
 pip3 install -r requirements-demo.txt
-DEMO_PORT=9002 API_BASE=http://127.0.0.1:8082 python3 demo
+DEMO_PORT=9082 API_BASE=http://127.0.0.1:8082 python3 demo
 ```
 
-Open **[http://127.0.0.1:9002](http://127.0.0.1:9002)** in your browser. Sample images, if included, are in `assets/examples/samples/`. The page header shows your current license status (for example `Recognition + Liveness`), taken from `/api/licenseStatus`.
+Open **[http://127.0.0.1:9082](http://127.0.0.1:9082)** in your browser. Sample images, if included, are in `assets/examples/samples/`. The page header shows your current license status (for example `Recognition + Liveness`), taken from `/api/licenseStatus`.
 
 <p align="center">
- <img src="https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/document-reader/desktop/demo-ui-result.png" alt="FacePlugin Document Reader Linux demo — Result tab with OCR, MRZ, barcode, and verification" width="900"/>
+ <img src="https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/document-reader/desktop/demo-ui-result.png" alt="FacePlugin Document Reader Linux demo — Fields tab with OCR, MRZ, barcode, and verification" width="900"/>
 </p>
 
 <p align="center">
@@ -231,10 +282,22 @@ Open **[http://127.0.0.1:9002](http://127.0.0.1:9002)** in your browser. Sample 
  <img src="https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/document-reader/desktop/demo-ui-raw.png" alt="FacePlugin Document Reader Linux demo — Raw JSON API response" width="900"/>
 </p>
 
-- **Result** — document type, country, verification, image quality, and OCR / MRZ / barcode fields
-- **Security** — overall and per-page authenticity: photo origin, physical document, security patterns, barcode format (`Authenticity: "normal"`; needs a Liveness-capable license)
+Drop the front (and the back if the document has one) on the left, or pick a sample, then press **Recognize**. The result panel on the right has four tabs:
+
+- **Fields** — document type, country, field cross-check, image quality, and OCR / MRZ / barcode fields
+- **Liveness** — overall and per-page authenticity: photo origin, physical document, security patterns, barcode format (needs a Liveness-capable license)
 - **Images** — portrait, signature, ghost portrait, barcodes, and cropped pages
-- **Raw JSON** — full `/api/documentProcess` response for integration
+- **Raw JSON** — the `requestOptions` that were sent plus the full `/api/documentProcess` response, so you can copy a working body straight into your own integration
+
+#### Scan settings dialog
+
+Everything in [Scan options](#scan-options) is editable from the **⚙︎ Scan settings** button, and a chip row under it shows the current selection without opening the dialog:
+
+- **Visual zone** — *Languages* is a searchable multi-select listing every supported language by full name (type "german", pick **German (Germany)**), not a token string. Leave it empty for all languages. *Merge names across sources* maps to `fine.mergeNames`.
+- **Image quality** — the `sharp` / `glare` / `cover` gates, *Affect the overall status* (`checksStrict`), and the three thresholds: DPI, angle in degrees, and document position indent in percent.
+- **Other** — *Stricter security status* (`verifyStrict`) and *Already edge-cropped* (`photo.cropped`).
+
+Press **Done** to apply. The exact options the demo sent are echoed under the verdict and in the **Raw JSON** tab.
 
 ---
 
@@ -253,7 +316,15 @@ curl -s -X POST http://127.0.0.1:8082/api/documentLiveness \
   -d '{"images":[{"image":"<BASE64>"}]}'
 curl -s -X POST http://127.0.0.1:8082/api/documentProcess \
   -H 'Content-Type: application/json' \
-  -d '{"images":[{"image":"<BASE64>"}],"response":{"OCR":"normal","MRZ":"normal","Barcode":"normal","Authenticity":"normal"}}'
+  -d '{"images":[{"image":"<BASE64>"}],"options":{}}'
+```
+
+`"options": {}` runs the full default scan. To narrow it, send the keep-list keys from [Scan options](#scan-options):
+
+```bash
+curl -s -X POST http://127.0.0.1:8082/api/documentProcess \
+  -H 'Content-Type: application/json' \
+  -d '{"images":[{"image":"<BASE64>"}],"options":{"lang":["en"],"checks":["sharp","glare","cover"],"verifyStrict":true}}'
 ```
 
 **Python in-process** — keep `lib/cpu/` beside [`sdk.py`](sdk.py) and call the SDK directly. See [About SDK](#about-sdk).
@@ -275,20 +346,16 @@ ret = sdk.init_sdk()
 
 result = sdk.document_recognition([{"image": base64_front}])
 result = sdk.document_liveness([{"image": base64_front}])
-result = sdk.document_process(
-    [{"image": base64_front}],
-    rfid="",
-    options={"response": {"OCR": "normal", "MRZ": "normal", "Barcode": "normal", "Authenticity": "normal"}},
-)
+result = sdk.document_process([{"image": base64_front}], rfid="", options={})
 
-# Front + back
+# Front + back, English OCR only, stricter authenticity status
 result = sdk.document_process(
     [
         {"image": base64_front, "page_idx": 0},
         {"image": base64_back, "page_idx": 1},
     ],
     rfid="",
-    options={"response": {"OCR": "normal", "MRZ": "normal", "Barcode": "normal", "Authenticity": "normal"}},
+    options={"lang": ["en"], "verifyStrict": True},
 )
 
 result = sdk.general_process(base64_image, options={})

@@ -23,7 +23,8 @@ def _cell(value: Any) -> str:
         return ""
     if isinstance(value, (dict, list)):
         return json.dumps(value, ensure_ascii=False)
-    return str(value)
+    # Engine historically used '^' as a multi-line separator; show real newlines.
+    return str(value).replace("^", "\n")
 
 _VERIFY_ORDER = (
     "docType",
@@ -41,11 +42,11 @@ _QA_ORDER = (
     "colorness",
     "perspective",
     "bounds",
-    "portrait",
     "handwritten",
     "brightness",
     "occlusion",
 )
+_QA_SKIP = frozenset({"portrait"})
 
 
 def _check_result(code: Any) -> int:
@@ -156,6 +157,8 @@ def _rows_from_image_quality(payload: dict) -> list[list[str]]:
         return []
     rows: list[list[str]] = []
     for key, value in _iter_named(raw.get("checks"), _QA_ORDER):
+        if key in _QA_SKIP:
+            continue
         rows.append([key, _qa_cell(value), "Image QA"])
     return rows
 

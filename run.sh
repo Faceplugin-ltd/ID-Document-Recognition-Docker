@@ -3,12 +3,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 # Runtime libs are not on GitHub — download into ./lib/cpu/ from:
-LIB_DRIVE="https://drive.google.com/drive/folders/16DFGKtyGbyL-0gfVOmNVaQ9vgXCYDr2M"
+LIB_DRIVE="https://drive.google.com/drive/folders/1z_qboeWWD8OoNaxPm379lruy937-2h-Y?usp=sharing"
 
 need_lib() {
-  [[ -f lib/cpu/libDocSDK.so ]] || return 0
-  [[ -f lib/cpu/libDocumentEngine.so ]] || return 0
-  [[ -f lib/cpu/dcr.fpk ]] || return 0
+  [[ -f lib/cpu/libDocumentReaderSDK.so ]] || return 0
+  [[ -f lib/cpu/libdcf-eng.so ]] || return 0
+  [[ -f lib/cpu/dcf.fpk ]] || return 0
   return 1
 }
 

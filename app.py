@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Flask HTTP API — thin server over sdk.py (DocumentReader, Linux).
+"""Flask HTTP API for DocumentReader — wraps sdk.py. Use with Postman or ``python demo``.
 
-Exposes /api/* for Postman, curl, and the Gradio demo (``python3 demo``). Does not embed Gradio.
+Exposes /api/* for Postman, curl, and the Gradio demo. Does not embed Gradio.
 """
 
 from __future__ import annotations
@@ -112,11 +112,23 @@ def document_process():
     images = data.get("images")
     if images is None and data.get("image") is not None:
         images = [data["image"]]
-    options = data.get("options") or {
-        k: data[k]
-        for k in ("response", "isCropped")
-        if k in data
-    }
+    # Prefer nested options; also accept modern FacePlugin keys at the request root.
+    # Public keep-list (+ legacy isCropped/response for old callers).
+    modern_keys = (
+        "lang", "checks", "checksStrict", "verifyStrict", "photo", "fine",
+        "response", "isCropped",
+    )
+    options = data.get("options") if isinstance(data.get("options"), dict) else {}
+    options = dict(options)
+    for k in modern_keys:
+        if k in data and k not in options:
+            options[k] = data[k]
+    if not options:
+        options = {
+            k: data[k]
+            for k in ("response", "isCropped")
+            if k in data
+        }
     return sdk_json(
         sdk.document_process(images or [], data.get("rfid") or "", options or None)
     )
@@ -130,6 +142,12 @@ def _split_document_pages():
     extra = {}
     if isinstance(data.get("options"), dict):
         extra.update({k: v for k, v in data["options"].items() if k != "response"})
+    for k in (
+        "lang", "checks", "checksStrict", "verifyStrict", "photo", "fine",
+        "isCropped",
+    ):
+        if k in data and k not in extra:
+            extra[k] = data[k]
     if "isCropped" in data:
         extra["isCropped"] = data["isCropped"]
     return images or [], data.get("rfid") or "", extra
