@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 # Runtime libs are not on GitHub — download into ./lib/cpu/ from:
-LIB_DRIVE="https://drive.google.com/drive/folders/1z_qboeWWD8OoNaxPm379lruy937-2h-Y?usp=sharing"
+LIB_DRIVE="https://drive.google.com/drive/folders/16DFGKtyGbyL-0gfVOmNVaQ9vgXCYDr2M?usp=sharing"
 
 need_lib() {
   [[ -f lib/cpu/libDocumentReaderSDK.so ]] || return 0

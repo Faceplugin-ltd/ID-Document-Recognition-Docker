@@ -116,7 +116,7 @@ cd ID-Document-Recognition-LivenessDetection-Linux
 
 The `lib/cpu/` folder is empty on GitHub because the native libraries and model files are too large to host there.
 
-1. Open the [DocumentReader Linux runtime folder on Google Drive](https://drive.google.com/drive/folders/1z_qboeWWD8OoNaxPm379lruy937-2h-Y?usp=sharing).
+1. Open the [DocumentReader Linux runtime folder on Google Drive](https://drive.google.com/drive/folders/16DFGKtyGbyL-0gfVOmNVaQ9vgXCYDr2M?usp=sharing).
 2. Download every file in the folder.
 3. Place the files **directly** in `lib/cpu/`, not in a subfolder.
 
