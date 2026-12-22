@@ -15,7 +15,7 @@
 ## Quick start
 
 - **Docker (recommended):** `docker pull faceplugin/document-reader:latest` then `docker run` — [Option A](#option-a--docker-hub)
-- **Or local:** download CPU runtime into `lib/cpu/` — [Option B](#option-b--local-linux-runsh), then `./run.sh` — API on **8082**
+- **Or local:** download CPU runtime into `lib/cpu/` — [Option B](#option-b--local-linux-python3-apppy), then `python3 app.py` — API on **8082**
 - **Confirm it is running:** `curl -s http://127.0.0.1:8082/api/health` (no license needed yet)
 - [Contact us](#contact) with your machine code to obtain a license key, then activate with `POST /api/activate` — [Activate your license](#activate-your-license)
 - **Try it:** Postman, curl, or local Gradio demo on **9082** (`python3 demo`)
@@ -83,7 +83,7 @@ The runtime is already inside the image, so no Google Drive download is needed.
 ```bash
 sudo docker pull faceplugin/document-reader:latest
 sudo docker run -d --name faceplugin-document-reader \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8082:8082 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/document-reader:latest
@@ -91,7 +91,7 @@ sudo docker logs -f faceplugin-document-reader
 # Look for the machine code line in the logs
 ```
 
-`--shm-size=2gb` is required (`dcf.fpk` extracts to `/dev/shm`). Keep `--privileged` and the `/etc/machine-id` volume as shown.
+`--shm-size=2gb` is required (`dcf.fpk` extracts to `/dev/shm`). Keep the `/etc/machine-id` volume as shown.
 
 On Docker Desktop (macOS/Windows) omit the `/etc/machine-id` volume.
 
@@ -101,7 +101,7 @@ To run multiple containers on one Linux host with a shared machine code / licens
 
 [https://doc.faceplugin.com/id-document-recognition-sdk/server-sdk/id-document-recognition-linux-sdk#run-multiple-containers](https://doc.faceplugin.com/id-document-recognition-sdk/server-sdk/id-document-recognition-linux-sdk#run-multiple-containers)
 
-### Option B — Local Linux (`./run.sh`)
+### Option B — Local Linux (`python3 app.py`)
 
 This option runs the server directly on your machine. It requires glibc **2.38 or newer** (for example, Ubuntu 24.04). Check your version with `ldd --version`. No GPU is needed; this product runs on CPU only.
 
@@ -138,7 +138,7 @@ ID-Document-Recognition-Docker/
 
 ```bash
 pip3 install -r requirements.txt
-./run.sh
+python3 app.py
 ```
 
 The API starts at **http://127.0.0.1:8082**, and the machine code is printed in the terminal. Continue with [Activate your license](#activate-your-license).
@@ -149,7 +149,7 @@ Licenses work **offline** and are tied to the machine code of the environment wh
 
 > ⚠️ **Docker and local installs have different machine codes.** Get the machine code from the same environment you'll use in production. If you'll run in Docker, send the code from the Docker container, not from the host.
 
-1. **Start the server** using Docker Hub or `./run.sh` (see [Start the API](#start-the-api)). You don't need a license for the first start.
+1. **Start the server** using Docker Hub or `python3 app.py` (see [Start the API](#start-the-api)). You don't need a license for the first start.
 2. **Get your machine code.** It's printed in the startup log, or you can fetch it with `GET /api/machinecode`.
 3. **Send the machine code to FacePlugin** ([contact us](#contact)). We'll reply with a license key for that machine code.
 4. **Activate the license.** Save the license key to `license.txt` in the project root, replacing anything already in the file. Then send it to the running server:
@@ -160,7 +160,7 @@ Licenses work **offline** and are tied to the machine code of the environment wh
      --data-binary @license.txt
    ```
 
-   If you run in Docker, this command is required, because detached containers don't re-read `license.txt` after they start. The same command also works with `./run.sh`.
+   If you run in Docker, this command is required, because detached containers don't re-read `license.txt` after they start. The same command also works with `python3 app.py`.
 
 <p align="center">
  <img src="https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/document-reader/desktop/activate.png" alt="POST /api/activate with license.txt — success true" width="900"/>
@@ -254,7 +254,7 @@ The Docker image includes only the API server, not the demo UI. To view results 
 
 ```bash
 pip3 install -r requirements-demo.txt
-./run_demo.sh
+python3 demo
 ```
 
 Or:

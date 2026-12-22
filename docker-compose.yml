@@ -4,7 +4,6 @@ services:
     build: .
     image: faceplugin/document-reader:local
     platform: linux/amd64
-    privileged: true
     # dcf.fpk extracts to /dev/shm (~600MB). Docker default shm is 64MB → SDK init fails.
     shm_size: "2gb"
     ports:

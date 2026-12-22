@@ -43,6 +43,3 @@ raw*.json
 *.egg-info/
 dist/
 build/
-
-# Machine-bound local key — not for public clone
-license.txt

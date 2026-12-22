@@ -1,6 +1,6 @@
 """Gradio UI — HTTP client for the FacePlugin ID Document API.
 
-Local only. Start the API first (run.bat on Windows, ./run.sh on Linux), then ``python demo``.
+Local only. Start the API first (`python3 app.py`), then ``python3 demo``.
 The same file serves all ID Document products; the product block below picks
 recognition (OCR / MRZ / barcode / images), liveness (authenticity), or both.
 """
@@ -24,7 +24,7 @@ RECOGNITION = True   # OCR / MRZ / barcode / cropped images
 LIVENESS = True      # document authenticity checks
 DEFAULT_API_PORT = "8082"
 DEFAULT_DEMO_PORT = "9082"
-START_HINT = "./run.sh"
+START_HINT = "python3 app.py"
 # ----
 
 if RECOGNITION:

@@ -11,6 +11,7 @@ import ctypes
 import io
 import json
 import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -18,9 +19,15 @@ LIB = ROOT / "lib" / "cpu"
 SO = LIB / "libDocumentReaderSDK.so"
 
 os.chdir(ROOT)
-os.environ["LD_LIBRARY_PATH"] = str(LIB) + (
-    (":" + os.environ["LD_LIBRARY_PATH"]) if os.environ.get("LD_LIBRARY_PATH") else ""
-)
+_lib_path = str(LIB)
+_old_path = os.environ.get("LD_LIBRARY_PATH", "")
+# The dynamic linker reads LD_LIBRARY_PATH at process start. Restart once so
+# `python app.py` / `python3 app.py` sees lib/cpu the way the old launch script did.
+if os.environ.get("FACESDK_LIBPATH_READY") != "1" and _lib_path not in _old_path.split(":"):
+    os.environ["LD_LIBRARY_PATH"] = _lib_path + ((":" + _old_path) if _old_path else "")
+    os.environ["FACESDK_LIBPATH_READY"] = "1"
+    os.execv(sys.executable, [sys.executable, *sys.argv])
+os.environ["LD_LIBRARY_PATH"] = _lib_path + ((":" + _old_path) if _old_path else "")
 
 if not SO.is_file():
     raise FileNotFoundError(

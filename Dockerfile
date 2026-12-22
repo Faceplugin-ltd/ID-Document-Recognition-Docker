@@ -13,17 +13,16 @@ WORKDIR /root/docsdk
 COPY requirements.txt .
 RUN pip3 install --no-cache-dir -r requirements.txt
 
-COPY app.py sdk.py license_ux.py http_body.py run.sh ./
+COPY app.py sdk.py license_ux.py http_body.py ./
 COPY lib ./lib/
 
 ENV LICENSE=/root/docsdk/license.txt
 ENV LD_LIBRARY_PATH=/root/docsdk/lib/cpu
 # Listen on product API port 8082 (same as host publish)
 ENV PORT=8082
-RUN chmod +x ./run.sh \
-    && test -f ./lib/cpu/libDocumentReaderSDK.so \
+RUN test -f ./lib/cpu/libDocumentReaderSDK.so \
     && test -f ./lib/cpu/libdcf-eng.so \
     && test -f ./lib/cpu/dcf.fpk
 
-CMD ["./run.sh"]
+CMD ["python3", "app.py"]
 EXPOSE 8082
